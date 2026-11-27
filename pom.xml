@@ -46,7 +46,7 @@
                     <!-- عدّل السطور الثلاثة التالية حسب إعدادات جهازك -->
                     <url>jdbc:mysql://localhost:3306/bank_system</url>
                     <user>root</user>
-                    <password>1234</password>
+                    <password>Htee2005#@275</password>
                 </configuration>
                 <dependencies>
                     <!-- لضمان تعرف الإضافة على MySQL أثناء التشغيل من Maven -->
