@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bank Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <section id="loginPage" class="center">
+    <form id="loginForm" class="card">
+      <h1>🏦 Bank System</h1>
+      <input id="username" placeholder="Username" required>
+      <input id="password" type="password" placeholder="Password" required>
+      <button>Login</button>
+      <p class="hint">Demo: ammar / 1234 &nbsp;or&nbsp; admin / admin</p>
+      <p id="loginError" class="error"></p>
+    </form>
+  </section>
+
+  <!-- MAIN APP -->
+  <div id="appPage" hidden>
+    <header>
+      <strong>🏦 Bank System</strong>
+      <nav>
+        <button data-view="dashboard">Dashboard</button>
+        <button data-view="transactions">Transactions</button>
+        <button data-view="accounts" id="navAccounts">All Accounts</button>
+        <button id="logoutBtn" class="danger">Logout</button>
+      </nav>
+    </header>
+
+    <main>
+      <p id="message" hidden></p>
+
+      <!-- Dashboard -->
+      <section id="dashboard" class="view">
+        <div class="card balance">
+          <span>Account No: <b id="accNo"></b></span>
+          <h2 id="balance"></h2>
+        </div>
+        <div class="grid">
+          <form class="card" data-action="deposit">
+            <h3>Deposit</h3>
+            <input name="amount" type="number" min="1" step="0.01" placeholder="Amount" required>
+            <button>Deposit</button>
+          </form>
+          <form class="card" data-action="withdraw">
+            <h3>Withdraw</h3>
+            <input name="amount" type="number" min="1" step="0.01" placeholder="Amount" required>
+            <button>Withdraw</button>
+          </form>
+          <form class="card" data-action="transfer">
+            <h3>Transfer</h3>
+            <input name="to" placeholder="To account no." required>
+            <input name="amount" type="number" min="1" step="0.01" placeholder="Amount" required>
+            <button>Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Transactions -->
+      <section id="transactions" class="view" hidden>
+        <h3>Transaction History</h3>
+        <table><thead><tr><th>Date</th><th>Type</th><th>Amount</th></tr></thead><tbody id="txBody"></tbody></table>
+      </section>
+
+      <!-- All accounts (staff only) -->
+      <section id="accounts" class="view" hidden>
+        <h3>All Accounts</h3>
+        <table><thead><tr><th>Account No</th><th>Owner</th><th>Balance</th></tr></thead><tbody id="accBody"></tbody></table>
+      </section>
+    </main>
+  </div>
+
+  <!-- Order matters: api.js first, then app.js -->
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
