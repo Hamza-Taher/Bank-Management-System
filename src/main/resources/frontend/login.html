@@ -1,35 +1,51 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bank Login</title>
 </head>
 
 <body>
 
-    <h1>Bank System</h1>
+    <h1>Bank Management System</h1>
 
-    <input
-        type="text"
-        id="username"
-        placeholder="Username">
+    <div>
 
-    <br><br>
+        <label>Username</label>
+        <br>
 
-    <input
-        type="password"
-        id="password"
-        placeholder="Password">
+        <input
+            type="text"
+            id="username"
+            placeholder="Username">
 
-    <br><br>
+        <br><br>
 
-    <button onclick="login()">
-        Login
-    </button>
+        <label>Password</label>
+        <br>
 
-    <p id="message"></p>
+        <input
+            type="password"
+            id="password"
+            placeholder="Password">
 
-    <script src="js/login.js"></script>
+        <br><br>
+
+        <button onclick="login()">
+            Login
+        </button>
+
+    </div>
+
+    <br>
+
+    <h3>Response</h3>
+
+    <pre id="message"></pre>
+
+    <script src="./js/login.js"></script>
 
 </body>
 

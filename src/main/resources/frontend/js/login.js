@@ -1,14 +1,10 @@
 async function login() {
-    console.log("login.js loaded");
+
     const username =
-        document.getElementById(
-            "username"
-        ).value;
+        document.getElementById("username").value;
 
     const password =
-        document.getElementById(
-            "password"
-        ).value;
+        document.getElementById("password").value;
 
     try {
 
@@ -37,7 +33,7 @@ async function login() {
 
         document.getElementById(
             "message"
-        ).innerText =
+        ).textContent =
             JSON.stringify(
                 data,
                 null,
@@ -48,5 +44,9 @@ async function login() {
 
         console.error(error);
 
+        document.getElementById(
+            "message"
+        ).textContent =
+            error;
     }
 }
