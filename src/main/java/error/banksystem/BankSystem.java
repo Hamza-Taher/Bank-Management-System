@@ -1,15 +1,15 @@
-package error.banksystem;
+/*package error.banksystem;
 
 import error.banksystem.database.DBConnection;
 import error.banksystem.menus.AdminMenu;
 import error.banksystem.menus.EmployeeMenu;
 import error.banksystem.menus.ManagerMenu;
 import error.banksystem.menus.UserMenu;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.Scanner;
+import error.banksystem.server.LoginServer;
 
 public class BankSystem {
 
@@ -63,7 +63,8 @@ public class BankSystem {
 
                 return;
             }
-
+            long userId =
+        rs.getLong("id");
             String role =
                     rs.getString("role");
 
@@ -75,7 +76,10 @@ public class BankSystem {
             switch (role) {
 
                 case "USER":
-                    UserMenu.show(scanner);
+                    UserMenu.show(
+                    scanner,
+                    userId
+                    );
                     break;
 
                 case "BANK_EMPLOYEE":
@@ -103,5 +107,17 @@ public class BankSystem {
         }
 
         scanner.close();
+    }
+}*/
+package error.banksystem;
+
+import error.banksystem.server.LoginServer;
+
+public class BankSystem {
+
+    public static void main(String[] args)
+            throws Exception {
+
+        LoginServer.start();
     }
 }

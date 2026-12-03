@@ -4,47 +4,90 @@
  */
 package error.banksystem.menus;
 
+import error.banksystem.repository.LoanRepository;
 import java.util.Scanner;
 
 public class ManagerMenu {
+
+    private static final LoanRepository repository =
+            new LoanRepository();
 
     public static void show(Scanner scanner) {
 
         while (true) {
 
-            System.out.println("\n=== MANAGER MENU ===");
+            System.out.println(
+                    "\n=== MANAGER MENU ==="
+            );
 
-            System.out.println("1. Approve Loans");
-            System.out.println("2. Reject Loans");
-            System.out.println("3. View Reports");
-            System.out.println("4. Manage Employees");
-            System.out.println("0. Logout");
+            System.out.println(
+                    "1. View Loans"
+            );
 
-            System.out.print("Choice: ");
+            System.out.println(
+                    "2. Approve Loan"
+            );
 
-            int choice = scanner.nextInt();
+            System.out.println(
+                    "3. Reject Loan"
+            );
+
+            System.out.println(
+                    "0. Logout"
+            );
+
+            System.out.print(
+                    "Choice: "
+            );
+
+            int choice =
+                    scanner.nextInt();
 
             switch (choice) {
 
-                case 1 ->
-                    System.out.println("Approving Loans...");
+                case 1:
 
-                case 2 ->
-                    System.out.println("Rejecting Loans...");
+                    repository.viewAllLoans();
+                    break;
 
-                case 3 ->
-                    System.out.println("Generating Reports...");
+                case 2:
 
-                case 4 ->
-                    System.out.println("Managing Employees...");
+                    System.out.print(
+                            "Loan ID: "
+                    );
 
-                case 0 -> {
-                    System.out.println("Logging Out...");
+                    long approveId =
+                            scanner.nextLong();
+
+                    repository.approveLoan(
+                            approveId
+                    );
+
+                    break;
+
+                case 3:
+
+                    System.out.print(
+                            "Loan ID: "
+                    );
+
+                    long rejectId =
+                            scanner.nextLong();
+
+                    repository.rejectLoan(
+                            rejectId
+                    );
+
+                    break;
+
+                case 0:
                     return;
-                }
 
-                default ->
-                    System.out.println("Invalid Choice!");
+                default:
+
+                    System.out.println(
+                            "Invalid Choice!"
+                    );
             }
         }
     }

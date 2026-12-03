@@ -40,7 +40,49 @@ public class AccountRepository {
             e.printStackTrace();
         }
     }
+    public void viewAccountsByUser(
+        long userId) {
 
+    String sql =
+            "SELECT * FROM accounts WHERE user_id=?";
+
+    try (
+            Connection con =
+                    DBConnection.getConnection();
+
+            PreparedStatement ps =
+                    con.prepareStatement(sql)
+    ) {
+
+        ps.setLong(1, userId);
+
+        ResultSet rs =
+                ps.executeQuery();
+
+        System.out.println(
+                "\n===== MY ACCOUNTS ====="
+        );
+
+        while (rs.next()) {
+
+            System.out.println(
+                    "ID: "
+                    + rs.getLong("id")
+                    + " | Account Number: "
+                    + rs.getString("account_number")
+                    + " | Balance: "
+                    + rs.getDouble("balance")
+                    + " | Type: "
+                    + rs.getString("account_type")
+            );
+        }
+
+    } catch (Exception e) {
+
+        e.printStackTrace();
+
+    }
+}
     public void deposit(String accountNumber,
                         double amount) {
 
@@ -150,7 +192,8 @@ public class AccountRepository {
             e.printStackTrace();
         }
     }
-
+  
+    
     public void transfer(String fromAccount,
                          String toAccount,
                          double amount) {

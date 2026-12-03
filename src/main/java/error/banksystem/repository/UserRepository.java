@@ -63,7 +63,45 @@ public class UserRepository {
             e.printStackTrace();
         }
     }
+    public void viewCustomers() {
 
+    String sql =
+            "SELECT * FROM users WHERE role='USER'";
+
+    try (
+            Connection con = DBConnection.getConnection();
+
+            PreparedStatement ps =
+                    con.prepareStatement(sql);
+
+            ResultSet rs =
+                    ps.executeQuery()
+    ) {
+
+        System.out.println(
+                "\n===== CUSTOMERS ====="
+        );
+
+        while (rs.next()) {
+
+            System.out.println(
+                    "ID: "
+                    + rs.getLong("id")
+                    + " | Username: "
+                    + rs.getString("username")
+                    + " | Email: "
+                    + rs.getString("email")
+                    + " | Phone: "
+                    + rs.getString("phone_number")
+            );
+        }
+
+    } catch (Exception e) {
+
+        e.printStackTrace();
+
+    }
+}
     public void createUser(
             String username,
             String email,
