@@ -1,0 +1,59 @@
+/* Login page layout. */
+.auth {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: var(--space-5) var(--space-4);
+}
+
+.auth__panel {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth__header {
+    text-align: center;
+    margin-bottom: var(--space-5);
+}
+
+.auth__header .brand {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--space-2);
+}
+
+.auth__header .brand__logo {
+    width: 40px;
+    height: 40px;
+}
+
+.auth__subtitle {
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.auth__card {
+    padding: var(--space-6) var(--space-5);
+    box-shadow: var(--shadow-md);
+}
+
+.auth__card h1 {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--space-5);
+}
+
+.auth__footer {
+    margin-top: var(--space-5);
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.auth__footer p {
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    .auth__card {
+        padding: var(--space-5) var(--space-4);
+    }
+}

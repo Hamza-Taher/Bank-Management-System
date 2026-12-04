@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Users · Bank Management System</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="topbar">
+        <div class="topbar__inner">
+            <a class="brand" href="/dashboard.html">
+                <svg class="brand__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M12 2 2 7v2h20V7L12 2ZM4 11h2v7H4v-7Zm5 0h2v7H9v-7Zm4 0h2v7h-2v-7Zm5 0h2v7h-2v-7ZM2 20h20v2H2v-2Z"/>
+                </svg>
+                <span>Bank Management System</span>
+            </a>
+
+            <div class="topbar__user">
+                <span class="topbar__identity">
+                    <span class="visually-hidden">Signed in as </span>
+                    <span class="avatar" id="user-initial" aria-hidden="true"></span>
+                    <span class="topbar__name" id="user-name"></span>
+                    <span class="badge" id="user-role-badge"></span>
+                </span>
+                <button type="button" class="btn btn--secondary" id="signout-btn">Sign out</button>
+            </div>
+
+            <nav class="nav topbar__nav" id="main-nav" aria-label="Main navigation"></nav>
+        </div>
+    </header>
+
+    <main id="main" class="page" tabindex="-1">
+
+        <div id="loading" class="loading" role="status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Loading users…</span>
+        </div>
+
+        <div id="content" class="stack" hidden>
+
+            <section class="page__header">
+                <h1 id="page-title">Users</h1>
+                <p class="page__lead" id="page-subtitle">Manage system users and customer directory.</p>
+            </section>
+
+            <div id="status-banner" class="alert" role="alert" tabindex="-1" hidden>
+                <p data-banner-text></p>
+            </div>
+
+            <form class="card" id="create-user-form" hidden novalidate>
+                <h2 class="card__title">Create New User</h2>
+                <div class="form-row">
+                    <div class="field">
+                        <label class="field__label" for="new-username">Username</label>
+                        <input class="field__input" id="new-username" type="text" maxlength="50" required>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="new-email">Email</label>
+                        <input class="field__input" id="new-email" type="email" maxlength="100" required>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="new-password">Password</label>
+                        <input class="field__input" id="new-password" type="password" maxlength="255" autocomplete="new-password" required>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="new-role">Role</label>
+                        <select class="field__select" id="new-role" required>
+                            <option value="USER">Customer (USER)</option>
+                            <option value="BANK_EMPLOYEE">Bank Employee</option>
+                            <option value="BANK_MANAGER">Bank Manager</option>
+                            <option value="SYSTEM_ADMIN">System Admin</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="new-phone">Phone Number</label>
+                        <input class="field__input" id="new-phone" type="tel" maxlength="20" placeholder="Optional">
+                    </div>
+                </div>
+                <div>
+                    <button type="submit" class="btn btn--primary">Create User</button>
+                </div>
+            </form>
+
+            <section class="card" aria-labelledby="users-table-title">
+                <div class="toolbar">
+                    <h2 class="card__title" id="users-table-title">Directory</h2>
+                    <div class="toolbar__group">
+                        <label class="visually-hidden" for="user-search">Search users</label>
+                        <input class="field__input" id="user-search" type="search" placeholder="Search username or email…">
+                        <button type="button" class="btn btn--secondary btn--sm" id="refresh-btn">Refresh</button>
+                    </div>
+                </div>
+
+                <div class="empty-state" id="users-empty" hidden>
+                    <p>No users found.</p>
+                </div>
+
+                <div class="table-wrap" id="users-table-wrap" hidden>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Phone</th>
+                                <th id="col-actions" hidden>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <dialog class="dialog" id="signout-dialog" aria-labelledby="signout-title" aria-describedby="signout-desc">
+        <form method="dialog" class="dialog__body">
+            <h2 id="signout-title">Sign out?</h2>
+            <p id="signout-desc">You will need to enter your username and password again to continue.</p>
+            <div class="dialog__actions">
+                <button type="submit" class="btn btn--secondary" value="cancel" autofocus>Stay signed in</button>
+                <button type="submit" class="btn btn--danger" value="confirm">Sign out</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
+        <form method="dialog" class="dialog__body">
+            <h2 id="confirm-title">Confirm action</h2>
+            <p id="confirm-desc"></p>
+            <div class="dialog__actions">
+                <button type="submit" class="btn btn--secondary" value="cancel" autofocus>Cancel</button>
+                <button type="submit" class="btn btn--primary" id="confirm-ok" value="confirm">Confirm</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/session.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/user.js"></script>
+
+</body>
+
+</html>

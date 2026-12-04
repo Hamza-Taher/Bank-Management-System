@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Dashboard · Bank Management System</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="topbar">
+        <div class="topbar__inner">
+            <a class="brand" href="/dashboard.html">
+                <svg class="brand__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M12 2 2 7v2h20V7L12 2ZM4 11h2v7H4v-7Zm5 0h2v7H9v-7Zm4 0h2v7h-2v-7Zm5 0h2v7h-2v-7ZM2 20h20v2H2v-2Z"/>
+                </svg>
+                <span>Bank Management System</span>
+            </a>
+
+            <div class="topbar__user">
+                <span class="topbar__identity">
+                    <span class="visually-hidden">Signed in as </span>
+                    <span class="avatar" id="user-initial" aria-hidden="true"></span>
+                    <span class="topbar__name" id="user-name"></span>
+                    <span class="badge" id="user-role-badge"></span>
+                </span>
+                <button type="button" class="btn btn--secondary" id="signout-btn">Sign out</button>
+            </div>
+
+            <nav class="nav topbar__nav" id="main-nav" aria-label="Main navigation"></nav>
+        </div>
+    </header>
+
+    <main id="main" class="page" tabindex="-1">
+
+        <div id="loading" class="loading" role="status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Loading your workspace…</span>
+        </div>
+
+        <div id="content" hidden>
+
+            <section class="page__header" aria-labelledby="welcome-title">
+                <h1 id="welcome-title">Welcome, <span id="welcome-name"></span></h1>
+                <p class="page__lead" id="role-summary"></p>
+            </section>
+
+            <div class="grid">
+
+                <section class="card" aria-labelledby="session-title">
+                    <h2 class="card__title" id="session-title">Your session</h2>
+                    <dl class="details">
+                        <div class="details__row">
+                            <dt>Username</dt>
+                            <dd id="detail-username"></dd>
+                        </div>
+                        <div class="details__row">
+                            <dt>Role</dt>
+                            <dd id="detail-role"></dd>
+                        </div>
+                        <div class="details__row">
+                            <dt>Signed in</dt>
+                            <dd><time id="detail-signed-in"></time></dd>
+                        </div>
+                        <div class="details__row">
+                            <dt>Automatic sign-out</dt>
+                            <dd id="detail-idle"></dd>
+                        </div>
+                    </dl>
+                    <p class="card__note">
+                        For your security, sign out when you finish, especially on shared devices.
+                    </p>
+                </section>
+
+                <section class="card card--wide" aria-labelledby="services-title">
+                    <h2 class="card__title" id="services-title">Services for your role</h2>
+                    <p class="card__note" id="services-empty" hidden>
+                        There are no services defined for your role.
+                    </p>
+                    <ul class="services" id="services-list"></ul>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <dialog class="dialog" id="signout-dialog" aria-labelledby="signout-title" aria-describedby="signout-desc">
+        <form method="dialog" class="dialog__body">
+            <h2 id="signout-title">Sign out?</h2>
+            <p id="signout-desc">You will need to enter your username and password again to continue.</p>
+            <div class="dialog__actions">
+                <button type="submit" class="btn btn--secondary" value="cancel" autofocus>Stay signed in</button>
+                <button type="submit" class="btn btn--danger" value="confirm">Sign out</button>
+            </div>
+        </form>
+    </dialog>
+
+    <template id="service-template">
+        <li class="services__item services__item--link">
+            <a class="services__link" href="#">
+                <div>
+                    <h3 class="services__name"></h3>
+                    <p class="services__desc"></p>
+                </div>
+                <span class="badge">Open</span>
+            </a>
+        </li>
+    </template>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/session.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/dashboard.js"></script>
+
+</body>
+
+</html>
