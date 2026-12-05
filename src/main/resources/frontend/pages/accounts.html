@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Accounts · Bank Management System</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="topbar">
+        <div class="topbar__inner">
+            <a class="brand" href="/dashboard.html">
+                <svg class="brand__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M12 2 2 7v2h20V7L12 2ZM4 11h2v7H4v-7Zm5 0h2v7H9v-7Zm4 0h2v7h-2v-7Zm5 0h2v7h-2v-7ZM2 20h20v2H2v-2Z"/>
+                </svg>
+                <span>Bank Management System</span>
+            </a>
+
+            <div class="topbar__user">
+                <span class="topbar__identity">
+                    <span class="visually-hidden">Signed in as </span>
+                    <span class="avatar" id="user-initial" aria-hidden="true"></span>
+                    <span class="topbar__name" id="user-name"></span>
+                    <span class="badge" id="user-role-badge"></span>
+                </span>
+                <button type="button" class="btn btn--secondary" id="signout-btn">Sign out</button>
+            </div>
+
+            <nav class="nav topbar__nav" id="main-nav" aria-label="Main navigation"></nav>
+        </div>
+    </header>
+
+    <main id="main" class="page" tabindex="-1">
+
+        <div id="loading" class="loading" role="status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Loading accounts…</span>
+        </div>
+
+        <div id="content" class="stack" hidden>
+
+            <section class="page__header">
+                <h1 id="page-title">Accounts</h1>
+                <p class="page__lead" id="page-subtitle">View account balances and perform account operations.</p>
+            </section>
+
+            <div id="status-banner" class="alert" role="alert" tabindex="-1" hidden>
+                <p data-banner-text></p>
+            </div>
+
+            <div class="cards-grid" id="summary-stats">
+                <div class="stat">
+                    <span class="stat__label">Total Accounts</span>
+                    <span class="stat__value" id="stat-count">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat__label">Combined Balance</span>
+                    <span class="stat__value" id="stat-total">0.00 EGP</span>
+                </div>
+            </div>
+
+            <!-- Customer Operations -->
+            <div class="cards-grid" id="customer-ops" hidden>
+                <form class="card" id="open-account-form" novalidate>
+                    <h2 class="card__title">Open New Account</h2>
+                    <div class="field">
+                        <label class="field__label" for="new-account-type">Account Type</label>
+                        <select class="field__select" id="new-account-type" name="accountType" required>
+                            <option value="SAVINGS">Savings Account</option>
+                            <option value="CHECKING">Checking Account</option>
+                            <option value="MONEY_MARKET">Money Market Account</option>
+                            <option value="CERTIFICATE_OF_DEPOSIT">Certificate of Deposit</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn--primary">Create Account</button>
+                </form>
+
+                <form class="card" id="deposit-form" novalidate>
+                    <h2 class="card__title">Deposit Money</h2>
+                    <div class="field">
+                        <label class="field__label" for="deposit-account">Account</label>
+                        <select class="field__select" id="deposit-account" required></select>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="deposit-amount">Amount (EGP)</label>
+                        <input class="field__input" id="deposit-amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary">Deposit</button>
+                </form>
+
+                <form class="card" id="withdraw-form" novalidate>
+                    <h2 class="card__title">Withdraw Money</h2>
+                    <div class="field">
+                        <label class="field__label" for="withdraw-account">Account</label>
+                        <select class="field__select" id="withdraw-account" required></select>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="withdraw-amount">Amount (EGP)</label>
+                        <input class="field__input" id="withdraw-amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <button type="submit" class="btn btn--secondary">Withdraw</button>
+                </form>
+
+                <form class="card" id="transfer-form" novalidate>
+                    <h2 class="card__title">Transfer Funds</h2>
+                    <div class="field">
+                        <label class="field__label" for="transfer-from">From Account</label>
+                        <select class="field__select" id="transfer-from" required></select>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="transfer-to">Destination Account Number</label>
+                        <input class="field__input" id="transfer-to" type="text" maxlength="30" placeholder="e.g. ACC1234567890" required>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="transfer-amount">Amount (EGP)</label>
+                        <input class="field__input" id="transfer-amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary">Transfer</button>
+                </form>
+            </div>
+
+            <!-- Accounts List -->
+            <section class="card" aria-labelledby="accounts-table-title">
+                <div class="toolbar">
+                    <h2 class="card__title" id="accounts-table-title">Account Directory</h2>
+                    <div class="toolbar__group">
+                        <label class="visually-hidden" for="account-search">Search accounts</label>
+                        <input class="field__input" id="account-search" type="search" placeholder="Search account number or owner…">
+                        <button type="button" class="btn btn--secondary btn--sm" id="refresh-btn">Refresh</button>
+                    </div>
+                </div>
+
+                <div class="empty-state" id="accounts-empty" hidden>
+                    <p>No bank accounts found.</p>
+                </div>
+
+                <div class="table-wrap" id="accounts-table-wrap" hidden>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Account Number</th>
+                                <th>Type</th>
+                                <th id="col-owner" hidden>Owner</th>
+                                <th class="table__num">Balance</th>
+                                <th>Created</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accounts-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <dialog class="dialog" id="signout-dialog" aria-labelledby="signout-title" aria-describedby="signout-desc">
+        <form method="dialog" class="dialog__body">
+            <h2 id="signout-title">Sign out?</h2>
+            <p id="signout-desc">You will need to enter your username and password again to continue.</p>
+            <div class="dialog__actions">
+                <button type="submit" class="btn btn--secondary" value="cancel" autofocus>Stay signed in</button>
+                <button type="submit" class="btn btn--danger" value="confirm">Sign out</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
+        <form method="dialog" class="dialog__body">
+            <h2 id="confirm-title">Confirm action</h2>
+            <p id="confirm-desc"></p>
+            <div class="dialog__actions">
+                <button type="submit" class="btn btn--secondary" value="cancel" autofocus>Cancel</button>
+                <button type="submit" class="btn btn--primary" id="confirm-ok" value="confirm">Confirm</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/session.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/account.js"></script>
+
+</body>
+
+</html>

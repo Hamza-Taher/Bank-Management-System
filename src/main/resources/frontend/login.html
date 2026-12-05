@@ -4,48 +4,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bank Login</title>
+    <meta name="referrer" content="no-referrer">
+    <title>Sign in · Bank Management System</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/login.css">
 </head>
 
 <body>
 
-    <h1>Bank Management System</h1>
+    <a class="skip-link" href="#main">Skip to sign-in form</a>
 
-    <div>
+    <main id="main" class="auth">
+        <div class="auth__panel">
 
-        <label>Username</label>
-        <br>
+            <header class="auth__header">
+                <span class="brand">
+                    <svg class="brand__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path fill="currentColor" d="M12 2 2 7v2h20V7L12 2ZM4 11h2v7H4v-7Zm5 0h2v7H9v-7Zm4 0h2v7h-2v-7Zm5 0h2v7h-2v-7ZM2 20h20v2H2v-2Z"/>
+                    </svg>
+                    Bank Management System
+                </span>
+                <p class="auth__subtitle">Secure access for customers and bank staff</p>
+            </header>
 
-        <input
-            type="text"
-            id="username"
-            placeholder="Username">
+            <section class="card auth__card" aria-labelledby="login-title">
+                <h1 id="login-title">Sign in</h1>
 
-        <br><br>
+                <div id="notice" class="alert alert--success" role="status" hidden>
+                    <svg class="alert__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2Z"/>
+                    </svg>
+                    <p id="notice-text"></p>
+                </div>
 
-        <label>Password</label>
-        <br>
+                <div id="form-error" class="alert alert--error" role="alert" tabindex="-1" hidden>
+                    <svg class="alert__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-2h2v2Zm0-4h-2V7h2v6Z"/>
+                    </svg>
+                    <p id="form-error-text"></p>
+                </div>
 
-        <input
-            type="password"
-            id="password"
-            placeholder="Password">
+                <form id="login-form" novalidate>
 
-        <br><br>
+                    <div class="field">
+                        <label class="field__label" for="username">Username</label>
+                        <input
+                            class="field__input"
+                            type="text"
+                            id="username"
+                            name="username"
+                            autocomplete="username"
+                            autocapitalize="none"
+                            spellcheck="false"
+                            maxlength="50"
+                            required
+                            aria-describedby="username-error">
+                        <p class="field__error" id="username-error" hidden></p>
+                    </div>
 
-        <button onclick="login()">
-            Login
-        </button>
+                    <div class="field">
+                        <label class="field__label" for="password">Password</label>
+                        <div class="field__control">
+                            <input
+                                class="field__input field__input--with-action"
+                                type="password"
+                                id="password"
+                                name="password"
+                                autocomplete="current-password"
+                                maxlength="255"
+                                required
+                                aria-describedby="password-error caps-warning">
+                            <button
+                                type="button"
+                                class="btn btn--ghost field__action"
+                                id="toggle-password"
+                                aria-controls="password"
+                                aria-pressed="false">Show</button>
+                        </div>
+                        <p class="field__hint" id="caps-warning" hidden>Caps Lock is on.</p>
+                        <p class="field__error" id="password-error" hidden></p>
+                    </div>
 
-    </div>
+                    <button type="submit" class="btn btn--primary btn--block" id="submit-btn">
+                        <span class="spinner" id="submit-spinner" aria-hidden="true" hidden></span>
+                        <span id="submit-label">Sign in</span>
+                    </button>
 
-    <br>
+                </form>
+            </section>
 
-    <h3>Response</h3>
+            <footer class="auth__footer">
+                <p>Accounts are created by a system administrator. Never share your password.</p>
+            </footer>
 
-    <pre id="message"></pre>
+        </div>
+    </main>
 
-    <script src="./js/login.js"></script>
+    <script src="/js/config.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/session.js"></script>
+    <script src="/js/login.js"></script>
 
 </body>
 

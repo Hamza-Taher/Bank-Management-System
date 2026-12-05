@@ -1,0 +1,70 @@
+/* Design tokens shared by every page. */
+:root {
+    --color-bg: #f3f6fb;
+    --color-surface: #ffffff;
+    --color-surface-muted: #f8fafc;
+    --color-border: #d8e0ea;
+    --color-text: #172033;
+    --color-text-muted: #55627a;
+    --color-primary: #1d4ed8;
+    --color-primary-hover: #1e40af;
+    --color-primary-contrast: #ffffff;
+    --color-primary-soft: #e6edfd;
+    --color-danger: #b91c1c;
+    --color-danger-hover: #991b1b;
+    --color-danger-soft: #fdecec;
+    --color-success: #166534;
+    --color-success-soft: #e7f6ec;
+    --color-info: #1e3a8a;
+    --color-info-soft: #e8effc;
+    --color-warning: #8a4b00;
+    --color-warning-soft: #fff4e0;
+    --color-focus: #f59e0b;
+
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 1.875rem;
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 6px 24px rgba(15, 23, 42, 0.08);
+    --transition: 150ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-bg: #0e1424;
+        --color-surface: #161e32;
+        --color-surface-muted: #1b2540;
+        --color-border: #2c3a5a;
+        --color-text: #e7ecf5;
+        --color-text-muted: #a3b0c8;
+        --color-primary: #6b93ff;
+        --color-primary-hover: #8eadff;
+        --color-primary-contrast: #0b1020;
+        --color-primary-soft: #1f2d52;
+        --color-danger: #f87171;
+        --color-danger-hover: #fca5a5;
+        --color-danger-soft: #3a1c22;
+        --color-success: #6ee7a0;
+        --color-success-soft: #173326;
+        --color-info: #a9c1ff;
+        --color-info-soft: #1c2a4d;
+        --color-warning: #fbbf6a;
+        --color-warning-soft: #3a2c14;
+        --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+}

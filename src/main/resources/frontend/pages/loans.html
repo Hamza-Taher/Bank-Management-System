@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Loans · Bank Management System</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="topbar">
+        <div class="topbar__inner">
+            <a class="brand" href="/dashboard.html">
+                <svg class="brand__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M12 2 2 7v2h20V7L12 2ZM4 11h2v7H4v-7Zm5 0h2v7H9v-7Zm4 0h2v7h-2v-7Zm5 0h2v7h-2v-7ZM2 20h20v2H2v-2Z"/>
+                </svg>
+                <span>Bank Management System</span>
+            </a>
+
+            <div class="topbar__user">
+                <span class="topbar__identity">
+                    <span class="visually-hidden">Signed in as </span>
+                    <span class="avatar" id="user-initial" aria-hidden="true"></span>
+                    <span class="topbar__name" id="user-name"></span>
+                    <span class="badge" id="user-role-badge"></span>
+                </span>
+                <button type="button" class="btn btn--secondary" id="signout-btn">Sign out</button>
+            </div>
+
+            <nav class="nav topbar__nav" id="main-nav" aria-label="Main navigation"></nav>
+        </div>
+    </header>
+
+    <main id="main" class="page" tabindex="-1">
+
+        <div id="loading" class="loading" role="status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Loading loans…</span>
+        </div>
+
+        <div id="content" class="stack" hidden>
+
+            <section class="page__header">
+                <h1 id="page-title">Loans</h1>
+                <p class="page__lead" id="page-subtitle">Apply for a loan or review loan applications.</p>
+            </section>
+
+            <div id="status-banner" class="alert" role="alert" tabindex="-1" hidden>
+                <p data-banner-text></p>
+            </div>
+
+            <form class="card" id="loan-request-form" hidden novalidate>
+                <h2 class="card__title">Request a New Loan</h2>
+                <div class="form-row">
+                    <div class="field">
+                        <label class="field__label" for="loan-amount">Loan Amount (EGP)</label>
+                        <input class="field__input" id="loan-amount" type="number" min="1" step="0.01" placeholder="5000.00" required>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="loan-months">Repayment Term (Months)</label>
+                        <input class="field__input" id="loan-months" type="number" min="1" max="360" step="1" placeholder="12" required>
+                    </div>
+                </div>
+                <div>
+                    <button type="submit" class="btn btn--primary">Submit Loan Request</button>
+                </div>
+            </form>
+
+            <section class="card" aria-labelledby="loans-table-title">
+                <div class="toolbar">
+                    <h2 class="card__title" id="loans-table-title">Loan Applications</h2>
+                    <div class="toolbar__group">
+                        <label class="visually-hidden" for="loan-status-filter">Filter by status</label>
+                        <select class="field__select" id="loan-status-filter">
+                            <option value="ALL">All statuses</option>
+                            <option value="PENDING">Pending</option>
+                            <option value="APPROVED">Approved</option>
+                            <option value="REJECTED">Rejected</option>
+                            <option value="PAID">Paid</option>
+                        </select>
+                        <button type="button" class="btn btn--secondary btn--sm" id="refresh-btn">Refresh</button>
+                    </div>
+                </div>
+
+                <div class="empty-state" id="loans-empty" hidden>
+                    <p>No loan applications found.</p>
+                </div>
+
+                <div class="table-wrap" id="loans-table-wrap" hidden>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Loan ID</th>
+                                <th id="col-borrower" hidden>Borrower</th>
+                                <th class="table__num">Amount</th>
+                                <th class="table__num">Months</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th id="col-actions" hidden>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="loans-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <dialog class="dialog" id="signout-dialog" aria-labelledby="signout-title" aria-describedby="signout-desc">
+        <form method="dialog" class="dialog__body">
+            <h2 id="signout-title">Sign out?</h2>
+            <p id="signout-desc">You will need to enter your username and password again to continue.</p>
+            <div class="dialog__actions">
+                <button type="submit" class="btn btn--secondary" value="cancel" autofocus>Stay signed in</button>
+                <button type="submit" class="btn btn--danger" value="confirm">Sign out</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
+        <form method="dialog" class="dialog__body">
+            <h2 id="confirm-title">Confirm action</h2>
+            <p id="confirm-desc"></p>
+            <div class="dialog__actions">
+                <button type="submit" class="btn btn--secondary" value="cancel" autofocus>Cancel</button>
+                <button type="submit" class="btn btn--primary" id="confirm-ok" value="confirm">Confirm</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/session.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/loan.js"></script>
+
+</body>
+
+</html>

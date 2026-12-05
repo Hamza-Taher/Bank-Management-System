@@ -1,210 +1,111 @@
 package error.banksystem.server.handlers;
 
-import com.google.gson.Gson;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 import error.banksystem.database.DBConnection;
+import error.banksystem.server.HttpUtil;
+import error.banksystem.server.auth.SessionManager;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
+import java.io.OutputStream;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class LoginHandler implements HttpHandler {
 
-    private final Gson gson = new Gson();
+    private final SessionManager sessionManager;
+
+    public LoginHandler(SessionManager sessionManager) {
+        this.sessionManager = sessionManager;
+    }
 
     static class LoginRequest {
-
         String username;
         String password;
     }
 
     @Override
-    public void handle(HttpExchange exchange)
-            throws IOException {
+    public void handle(HttpExchange exchange) throws IOException {
+        try (exchange) {
+            String method = exchange.getRequestMethod();
 
-        if (exchange.getRequestMethod()
-                .equalsIgnoreCase("GET")) {
-
-            InputStream inputStream =
-                    getClass()
-                            .getClassLoader()
-                            .getResourceAsStream(
-                                    "frontend/login.html"
-                            );
-
-            if (inputStream == null) {
-
-                exchange.sendResponseHeaders(
-                        404,
-                        -1
-                );
-
+            if (method.equalsIgnoreCase("GET")) {
+                serveLoginPage(exchange);
                 return;
             }
 
-            byte[] bytes =
-                    inputStream.readAllBytes();
-
-            exchange.getResponseHeaders().add(
-                    "Content-Type",
-                    "text/html"
-            );
-
-            exchange.sendResponseHeaders(
-                    200,
-                    bytes.length
-            );
-
-            exchange.getResponseBody()
-                    .write(bytes);
-
-            exchange.close();
-
-            return;
-        }
-
-        if (!exchange.getRequestMethod()
-                .equalsIgnoreCase("POST")) {
-
-            exchange.sendResponseHeaders(
-                    405,
-                    -1
-            );
-
-            return;
-        }
-
-        String response;
-
-        try {
-
-            InputStreamReader reader =
-                    new InputStreamReader(
-                            exchange.getRequestBody(),
-                            StandardCharsets.UTF_8
-                    );
-
-            LoginRequest request =
-                    gson.fromJson(
-                            reader,
-                            LoginRequest.class
-                    );
-
-            String sql =
-                    "SELECT * FROM users WHERE username=?";
-
-            try (
-                    Connection con =
-                            DBConnection.getConnection();
-
-                    PreparedStatement ps =
-                            con.prepareStatement(sql)
-            ) {
-
-                ps.setString(
-                        1,
-                        request.username
-                );
-
-                ResultSet rs =
-                        ps.executeQuery();
-
-                if (!rs.next()) {
-
-                    response =
-                            """
-                            {
-                              "success": false,
-                              "message": "User Not Found"
-                            }
-                            """;
-
-                } else if (!rs.getString("password")
-                        .equals(request.password)) {
-
-                    response =
-                            """
-                            {
-                              "success": false,
-                              "message": "Wrong Password"
-                            }
-                            """;
-
-                } else {
-
-                    response =
-                            gson.toJson(
-                                    new LoginResponse(
-                                            true,
-                                            rs.getLong("id"),
-                                            rs.getString("username"),
-                                            rs.getString("role")
-                                    )
-                            );
-                }
+            if (!method.equalsIgnoreCase("POST")) {
+                HttpUtil.sendMethodNotAllowed(exchange, "GET, POST");
+                return;
             }
 
-        } catch (Exception e) {
+            LoginRequest request = HttpUtil.readJson(exchange, LoginRequest.class);
+            if (request == null || request.username == null || request.password == null) {
+                HttpUtil.sendError(exchange, 400, "Username and password are required.");
+                return;
+            }
 
-            e.printStackTrace();
+            String username = request.username.trim();
+            String password = request.password;
+            if (username.isEmpty() || password.isEmpty()) {
+                HttpUtil.sendError(exchange, 400, "Username and password are required.");
+                return;
+            }
 
-            response =
-                    """
-                    {
-                      "success": false,
-                      "message": "Server Error"
+            String sql = "SELECT id, username, password, role FROM users WHERE username = ?";
+
+            try (
+                    Connection con = DBConnection.getConnection();
+                    PreparedStatement ps = con.prepareStatement(sql)
+            ) {
+                ps.setString(1, username);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (!rs.next() || !rs.getString("password").equals(password)) {
+                        HttpUtil.sendError(exchange, 401, "Invalid username or password");
+                        return;
                     }
-                    """;
+
+                    long userId = rs.getLong("id");
+                    String dbUsername = rs.getString("username");
+                    String role = rs.getString("role");
+
+                    String token = sessionManager.create(userId, dbUsername, role);
+                    HttpUtil.setSessionCookie(exchange, token);
+
+                    Map<String, Object> payload = new LinkedHashMap<>();
+                    payload.put("success", true);
+                    payload.put("userId", userId);
+                    payload.put("username", dbUsername);
+                    payload.put("role", role);
+                    HttpUtil.sendJson(exchange, 200, payload);
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+                HttpUtil.sendError(exchange, 500, "Server Error");
+            }
         }
-
-        byte[] bytes =
-                response.getBytes(
-                        StandardCharsets.UTF_8
-                );
-
-        exchange.getResponseHeaders().add(
-                "Content-Type",
-                "application/json"
-        );
-
-        exchange.getResponseHeaders().add(
-                "Access-Control-Allow-Origin",
-                "*"
-        );
-
-        exchange.sendResponseHeaders(
-                200,
-                bytes.length
-        );
-
-        exchange.getResponseBody()
-                .write(bytes);
-
-        exchange.close();
     }
 
-    static class LoginResponse {
+    private void serveLoginPage(HttpExchange exchange) throws IOException {
+        byte[] bytes;
+        try (InputStream inputStream = getClass()
+                .getClassLoader()
+                .getResourceAsStream("frontend/login.html")) {
+            if (inputStream == null) {
+                exchange.sendResponseHeaders(404, -1);
+                return;
+            }
+            bytes = inputStream.readAllBytes();
+        }
 
-        boolean success;
-        long userId;
-        String username;
-        String role;
-
-        public LoginResponse(
-                boolean success,
-                long userId,
-                String username,
-                String role) {
-
-            this.success = success;
-            this.userId = userId;
-            this.username = username;
-            this.role = role;
+        StaticFileHandler.addSecurityHeaders(exchange, "text/html; charset=utf-8");
+        exchange.sendResponseHeaders(200, bytes.length);
+        try (OutputStream out = exchange.getResponseBody()) {
+            out.write(bytes);
         }
     }
 }
