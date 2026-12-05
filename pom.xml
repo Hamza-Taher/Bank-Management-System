@@ -1,78 +1,145 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="
+         http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
     <modelVersion>4.0.0</modelVersion>
+
     <groupId>error</groupId>
     <artifactId>BankSystem</artifactId>
     <version>0</version>
     <packaging>jar</packaging>
 
     <properties>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.release>23</maven.compiler.release>
-        <exec.mainClass>error.banksystem.BankSystem</exec.mainClass>
-        <flyway.version>10.17.0</flyway.version>
+
+        <project.build.sourceEncoding>
+            UTF-8
+        </project.build.sourceEncoding>
+
+        <maven.compiler.release>
+            23
+        </maven.compiler.release>
+
+        <exec.mainClass>
+            error.banksystem.BankSystem
+        </exec.mainClass>
+
+        <flyway.version>
+            10.17.0
+        </flyway.version>
+
     </properties>
 
     <dependencies>
-        <!-- مكتبة Flyway الأساسية -->
+
+        <!-- Flyway -->
+
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-core</artifactId>
             <version>${flyway.version}</version>
         </dependency>
 
-        <!-- دعم قواعد بيانات MySQL / MariaDB لـ Flyway -->
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-mysql</artifactId>
             <version>${flyway.version}</version>
         </dependency>
 
-        <!-- مشغل الاتصال بقاعدة البيانات (MySQL JDBC Driver) -->
+        <!-- MySQL -->
+
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
             <version>9.0.0</version>
         </dependency>
+
+        <!-- Gson -->
+
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
             <version>2.11.0</version>
         </dependency>
+
+        <!-- Selenium -->
+
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>4.27.0</version>
+        </dependency>
+
+        <!-- WebDriverManager -->
+
+        <dependency>
+            <groupId>io.github.bonigarcia</groupId>
+            <artifactId>webdrivermanager</artifactId>
+            <version>5.9.2</version>
+        </dependency>
+
+        <!-- TestNG -->
+
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>7.11.0</version>
+        </dependency>
+
+        <!-- JUnit -->
+
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>5.11.4</version>
-            <scope>test</scope>
         </dependency>
+
     </dependencies>
 
     <build>
+
         <plugins>
+
             <plugin>
                 <groupId>org.flywaydb</groupId>
                 <artifactId>flyway-maven-plugin</artifactId>
                 <version>${flyway.version}</version>
+
                 <configuration>
-                    <!-- عدّل السطور الثلاثة التالية حسب إعدادات جهازك -->
-                    <url>jdbc:mysql://localhost:3306/bank_system</url>
+                    <url>
+                        jdbc:mysql://localhost:3306/bank_system
+                    </url>
+
                     <user>root</user>
-                    <password>Htee2005#@275</password>
+
+                    <password>
+                        Htee2005#@275
+                    </password>
                 </configuration>
+
                 <dependencies>
-                    <!-- لضمان تعرف الإضافة على MySQL أثناء التشغيل من Maven -->
+
                     <dependency>
                         <groupId>org.flywaydb</groupId>
                         <artifactId>flyway-mysql</artifactId>
                         <version>${flyway.version}</version>
                     </dependency>
+
                     <dependency>
                         <groupId>com.mysql</groupId>
                         <artifactId>mysql-connector-j</artifactId>
                         <version>9.0.0</version>
                     </dependency>
+
                 </dependencies>
+
             </plugin>
+
         </plugins>
+
     </build>
+
 </project>
