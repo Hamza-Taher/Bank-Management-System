@@ -6,6 +6,7 @@ error\banksystem\server\LoginServer.class
 error\banksystem\models\BankRequest.class
 error\banksystem\exceptions\WalletFrozenException.class
 error\banksystem\models\AdminProfile.class
+error\banksystem\integration\DBConnectionIntegrationTest.class
 error\banksystem\menus\ManagerMenu.class
 error\banksystem\exceptions\InsufficientFundsException.class
 error\banksystem\models\SavingsAccount.class
