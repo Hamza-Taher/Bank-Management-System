@@ -8,7 +8,6 @@ C:\Users\Infotech\OneDrive - Nile University\Desktop\Bank-Management-System\src\
 C:\Users\Infotech\OneDrive - Nile University\Desktop\Bank-Management-System\src\main\java\error\banksystem\exceptions\OverdraftLimitExceededException.java
 C:\Users\Infotech\OneDrive - Nile University\Desktop\Bank-Management-System\src\main\java\error\banksystem\exceptions\SameAccountTransferException.java
 C:\Users\Infotech\OneDrive - Nile University\Desktop\Bank-Management-System\src\main\java\error\banksystem\exceptions\WalletFrozenException.java
-C:\Users\Infotech\OneDrive - Nile University\Desktop\Bank-Management-System\src\main\java\error\banksystem\integration\DBConnectionIntegrationTest.java
 C:\Users\Infotech\OneDrive - Nile University\Desktop\Bank-Management-System\src\main\java\error\banksystem\menus\AdminMenu.java
 C:\Users\Infotech\OneDrive - Nile University\Desktop\Bank-Management-System\src\main\java\error\banksystem\menus\EmployeeMenu.java
 C:\Users\Infotech\OneDrive - Nile University\Desktop\Bank-Management-System\src\main\java\error\banksystem\menus\ManagerMenu.java
